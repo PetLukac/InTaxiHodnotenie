@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoralSoft Dashboard v2.0</title>
+
+  <style>
+    /* -------------------------------------------------------------
+       GORALSOFT DARK NEON PRO – ELEGANT MINIMALISTICKÝ ŠTÝL
+       ------------------------------------------------------------- */
+
+    :root {
+      --bg: #05070d;
+      --panel: rgba(13,18,32,0.72);
+      --panel-solid: #0d1220;
+      --border: #1a2333;
+      --text: #e6e9ef;
+      --text-dim: #9aa3b5;
+
+      --accent: #ffb300;        /* hlavný teplý neon */
+      --accent-strong: #ff7a00; /* sekundárny teplý neon */
+      --cool: #00eaff;          /* studený neon pre dispečing */
+
+      --radius: 16px;
+      --shadow: 0 0 28px rgba(0,0,0,0.55);
+      --glow-warm: 0 0 18px rgba(255,179,0,0.35);
+      --glow-cool: 0 0 18px rgba(0,234,255,0.35);
+
+      --transition: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1400px;
+      padding: 20px 26px 60px 26px;
+    }
+
+    /* -------------------------------------------------------------
+       TOP BAR + PREPÍNAČ REŽIMOV
+       ------------------------------------------------------------- */
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 26px 0;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      text-shadow: var(--glow-warm);
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-btn {
+      padding: 10px 22px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: var(--transition);
+      border-right: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .mode-btn:last-child {
+      border-right: none;
+    }
+
+    .mode-btn.active {
+      color: var(--accent);
+      background: rgba(255,179,0,0.12);
+      text-shadow: var(--glow-warm);
+    }
+
+    .mode-btn:hover {
+      color: var(--accent-strong);
+    }
+
+    /* -------------------------------------------------------------
+       PANELY – GLASSMORPHISM
+       ------------------------------------------------------------- */
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2, .panel h3 {
+      margin: 0 0 14px 0;
+      font-weight: 600;
+      color: var(--accent);
+      text-shadow: var(--glow-warm);
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
+    /* -------------------------------------------------------------
+       KPI GRID – ELEGANTNÉ KARTY
+       ------------------------------------------------------------- */
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .kpi {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .kpi:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 22px rgba(255,179,0,0.25);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: var(--glow-warm);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* -------------------------------------------------------------
+       SPARKLINE GRAFY
+       ------------------------------------------------------------- */
+
+    .sparkline {
+      width: 100%;
+      height: 70px;
+      margin-top: 12px;
+    }
+
+    /* -------------------------------------------------------------
+       SEKCIE A METRIKY
+       ------------------------------------------------------------- */
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .metric {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .metric:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 22px rgba(255,179,0,0.25);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--accent);
+      text-shadow: var(--glow-warm);
+    }
+
+    /* -------------------------------------------------------------
+       DISPATCH MODE – MODRÝ NEON
+       ------------------------------------------------------------- */
+
+    .dispatch .kpi-value,
+    .dispatch h2,
+    .dispatch h3 {
+      color: var(--cool);
+      text-shadow: var(--glow-cool);
+    }
+
+    .dispatch .kpi:hover,
+    .dispatch .metric:hover {
+      box-shadow: 0 0 22px rgba(0,234,255,0.25);
+    }
+
+    /* -------------------------------------------------------------
+       SKRYTIE REŽIMOV
+       ------------------------------------------------------------- */
+
+    #modeDriver,
+    #modeDispatch {
+      display: none;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- -------------------------------------------------------------
+         TOP BAR + PREPÍNAČ REŽIMOV
+         ------------------------------------------------------------- -->
+
+    <div class="topbar">
+      <div class="brand">GoralSoft Dashboard v2.0</div>
+
+      <div class="mode-switch">
+        <div class="mode-btn active" id="btnDriver">Vodič</div>
+        <div class="mode-btn" id="btnDispatch">Dispečing</div>
+      </div>
+    </div>
+
+    <!-- -------------------------------------------------------------
+         TU ZAČÍNAJÚ DVA REŽIMY (časť 2/4 a 3/4)
+         ------------------------------------------------------------- -->
+
+    <div id="modeDriver">
+      <!-- DRIVER MODE UI bude v časti 2/4 -->
+    </div>
+
+    <div id="modeDispatch" class="dispatch">
+      <!-- DISPATCH MODE UI bude v časti 3/4 -->
+    </div>
+<!-- -------------------------------------------------------------
+         DRIVER MODE – ELEGANTNÝ MINIMALISTICKÝ NEON
+         ------------------------------------------------------------- -->
+
+    <div id="modeDriver">
+
+      <!-- HLAVNÝ PANEL – KPI -->
+      <div class="panel">
+        <h2>Výkon vodiča</h2>
+        <div class="panel-sub">Osobný prehľad kvality, aktivity a spoľahlivosti</div>
+
+        <div class="kpi-grid">
+
+          <!-- Rating -->
+          <div class="kpi">
+            <div class="kpi-label">Rating</div>
+            <div class="kpi-value" id="drvRating">0.00 ★</div>
+            <div class="kpi-sub" id="drvRatingSub">Na základe 0 jázd</div>
+            <canvas class="sparkline" id="sparkDrvRating"></canvas>
+          </div>
+
+          <!-- Provízia -->
+          <div class="kpi">
+            <div class="kpi-label">Provízia</div>
+            <div class="kpi-value" id="drvCommission">—</div>
+            <div class="kpi-sub" id="drvCommissionSub">Úroveň neurčená</div>
+            <canvas class="sparkline" id="sparkDrvCommission"></canvas>
+          </div>
+
+          <!-- Úroveň -->
+          <div class="kpi">
+            <div class="kpi-label">Úroveň</div>
+            <div class="kpi-value" id="drvTier">—</div>
+            <div class="kpi-sub" id="drvTierSub">Čaká sa na dáta</div>
+            <canvas class="sparkline" id="sparkDrvTier"></canvas>
+          </div>
+
+          <!-- Aktivita -->
+          <div class="kpi">
+            <div class="kpi-label">Aktivita</div>
+            <div class="kpi-value" id="drvActivity">0 h</div>
+            <div class="kpi-sub">Online tento týždeň</div>
+            <canvas class="sparkline" id="sparkDrvActivity"></canvas>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- DOJAZDY -->
+      <div class="panel section">
+        <h3>Dojazdy</h3>
+        <div class="section-grid">
+
+          <div class="metric">
+            <div class="metric-label">Prijaté jazdy do 2 km</div>
+            <div class="metric-value" id="drvShortAccepted">0</div>
+            <canvas class="sparkline" id="sparkDrvShort"></canvas>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Pridelené jazdy do 2 km</div>
+            <div class="metric-value" id="drvShortAssigned">0</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Prijaté jazdy nad 2 km</div>
+            <div class="metric-value" id="drvLongAccepted">0</div>
+            <canvas class="sparkline" id="sparkDrvLong"></canvas>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Pridelené jazdy nad 2 km</div>
+            <div class="metric-value" id="drvLongAssigned">0</div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- AKTIVITA & SMENY -->
+      <div class="panel section">
+        <h3>Aktivita & smeny</h3>
+        <div class="section-grid">
+
+          <div class="metric">
+            <div class="metric-label">Online hodiny (týždeň)</div>
+            <div class="metric-value" id="drvOnlineHours">0 h</div>
+            <canvas class="sparkline" id="sparkDrvOnline"></canvas>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Dokončené smeny</div>
+            <div class="metric-value" id="drvShiftsCompleted">0</div>
+            <canvas class="sparkline" id="sparkDrvShifts"></canvas>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Naplánované smeny</div>
+            <div class="metric-value" id="drvShiftsPlanned">0</div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- SŤAŽNOSTI -->
+      <div class="panel section">
+        <h3>Sťažnosti</h3>
+        <div class="section-grid">
+
+          <div class="metric">
+            <div class="metric-label">Počet sťažností (30 dní)</div>
+            <div class="metric-value" id="drvComplaints">0</div>
+            <canvas class="sparkline" id="sparkDrvComplaints"></canvas>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Posledná sťažnosť</div>
+            <div class="metric-value" id="drvLastComplaint">—</div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- SIMULÁTOR JÁZD (TESTOVACIA SEKCIA) -->
+      <div class="panel section">
+        <h3>Simulátor jázd</h3>
+        <div class="panel-sub">Použi na testovanie výpočtov ratingu, provízie a grafov</div>
+
+        <div class="metric-label">Hodnotenie jazdy</div>
+        <div class="stars" id="drvSimStars">
+          <span class="star-btn" data-value="1">★</span>
+          <span class="star-btn" data-value="2">★</span>
+          <span class="star-btn" data-value="3">★</span>
+          <span class="star-btn" data-value="4">★</span>
+          <span class="star-btn" data-value="5">★</span>
+        </div>
+
+        <div class="metric-label">Typ jazdy</div>
+        <select id="drvSimRideType" class="btn-secondary" style="padding:8px 12px;">
+          <option value="short">Dojazd do 2 km</option>
+          <option value="long">Dojazd nad 2 km</option>
+        </select>
+
+        <div class="metric-label" style="margin-top:10px;">Bezpečnosť</div>
+        <select id="drvSimSafety" class="btn-secondary" style="padding:8px 12px;">
+          <option value="ok">V poriadku</option>
+          <option value="warn">Upozornenie</option>
+        </select>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" id="drvSimSave">Uložiť jazdu</button>
+          <button class="btn btn-secondary" id="drvSimRandom">Náhodná jazda</button>
+        </div>
+      </div>
+
+
+      <!-- LOG -->
+      <div class="panel section">
+        <h3>Diagnostika & história</h3>
+        <div class="log" id="drvLog"></div>
+      </div>
+
+    </div> <!-- /modeDriver --><!-- -------------------------------------------------------------
+         DISPATCH MODE – PROFESIONÁLNY PREHĽAD FLOTILY
+         ------------------------------------------------------------- -->
+
+    <div id="modeDispatch" class="dispatch">
+
+      <!-- HLAVNÉ KPI PRE FLOTILU -->
+      <div class="panel">
+        <h2>Prehľad flotily</h2>
+        <div class="panel-sub">Manažérsky pohľad na všetkých vodičov</div>
+
+        <div class="kpi-grid">
+
+          <!-- Priemerný rating flotily -->
+          <div class="kpi">
+            <div class="kpi-label">Priemerný rating</div>
+            <div class="kpi-value" id="dspAvgRating">0.00 ★</div>
+            <div class="kpi-sub">Za posledných 30 dní</div>
+            <canvas class="sparkline" id="sparkDspAvgRating"></canvas>
+          </div>
+
+          <!-- Aktívni vodiči -->
+          <div class="kpi">
+            <div class="kpi-label">Aktívni vodiči</div>
+            <div class="kpi-value" id="dspActiveDrivers">0</div>
+            <div class="kpi-sub">Online teraz</div>
+            <canvas class="sparkline" id="sparkDspActiveDrivers"></canvas>
+          </div>
+
+          <!-- Jazdy dnes -->
+          <div class="kpi">
+            <div class="kpi-label">Jazdy dnes</div>
+            <div class="kpi-value" id="dspRidesToday">0</div>
+            <div class="kpi-sub">Za posledných 24 hodín</div>
+            <canvas class="sparkline" id="sparkDspRidesToday"></canvas>
+          </div>
+
+          <!-- Sťažnosti -->
+          <div class="kpi">
+            <div class="kpi-label">Sťažnosti</div>
+            <div class="kpi-value" id="dspComplaints">0</div>
+            <div class="kpi-sub">Za posledných 30 dní</div>
+            <canvas class="sparkline" id="sparkDspComplaints"></canvas>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- TABUĽKA VODIČOV -->
+      <div class="panel section">
+        <h3>Vodiči</h3>
+        <div class="panel-sub">Prehľad všetkých vodičov v systéme</div>
+
+        <table id="dspDriverTable" style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="color:var(--cool); text-shadow:var(--glow-cool);">
+              <th style="padding:10px; text-align:left;">Meno</th>
+              <th style="padding:10px; text-align:left;">Rating</th>
+              <th style="padding:10px; text-align:left;">Úroveň</th>
+              <th style="padding:10px; text-align:left;">Provízia</th>
+              <th style="padding:10px; text-align:left;">Online</th>
+              <th style="padding:10px; text-align:left;">Jazdy</th>
+              <th style="padding:10px; text-align:left;">⚠</th>
+              <th style="padding:10px; text-align:left;">Detail</th>
+            </tr>
+          </thead>
+
+          <tbody id="dspDriverRows">
+            <!-- Dynamicky doplnené cez JS -->
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- DETAIL VODIČA (MODAL) -->
+      <div id="dspDriverModal"
+           style="
+             display:none;
+             position:fixed;
+             top:0; left:0; width:100%; height:100%;
+             background:rgba(0,0,0,0.65);
+             backdrop-filter:blur(6px);
+             justify-content:center;
+             align-items:center;
+             z-index:9999;
+           ">
+
+        <div style="
+          background:var(--panel-solid);
+          border:1px solid var(--border);
+          border-radius:var(--radius);
+          padding:26px;
+          width:480px;
+          box-shadow:var(--shadow);
+        ">
+
+          <h2 id="dspModalName">Vodič</h2>
+
+          <div class="panel-sub">Detailné informácie o vodičovi</div>
+
+          <div style="margin-bottom:16px;">
+            <div class="metric-label">Rating</div>
+            <div class="metric-value" id="dspModalRating">0.00 ★</div>
+            <canvas class="sparkline" id="sparkDspModalRating"></canvas>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="metric-label">Úroveň</div>
+            <div class="metric-value" id="dspModalTier">—</div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="metric-label">Provízia</div>
+            <div class="metric-value" id="dspModalCommission">—</div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="metric-label">Sťažnosti</div>
+            <div class="metric-value" id="dspModalComplaints">0</div>
+            <canvas class="sparkline" id="sparkDspModalComplaints"></canvas>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="metric-label">Aktivita</div>
+            <div class="metric-value" id="dspModalActivity">0 h</div>
+            <canvas class="sparkline" id="sparkDspModalActivity"></canvas>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:10px;">
+            <button class="btn btn-secondary" id="dspModalClose">Zavrieť</button>
+            <button class="btn btn-primary" id="dspModalSuspend">Pozastaviť</button>
+            <button class="btn btn-primary" id="dspModalReset">Resetovať</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div> <!-- /modeDispatch -->
+<script>
+/* -------------------------------------------------------------
+   PREPÍNAČ REŽIMOV (Vodič / Dispečing)
+   ------------------------------------------------------------- */
+
+const btnDriver = document.getElementById("btnDriver");
+const btnDispatch = document.getElementById("btnDispatch");
+
+const modeDriver = document.getElementById("modeDriver");
+const modeDispatch = document.getElementById("modeDispatch");
+
+function switchMode(mode) {
+  if (mode === "driver") {
+    modeDriver.style.display = "block";
+    modeDispatch.style.display = "none";
+    btnDriver.classList.add("active");
+    btnDispatch.classList.remove("active");
+  } else {
+    modeDriver.style.display = "none";
+    modeDispatch.style.display = "block";
+    btnDriver.classList.remove("active");
+    btnDispatch.classList.add("active");
+  }
+}
+
+btnDriver.addEventListener("click", () => switchMode("driver"));
+btnDispatch.addEventListener("click", () => switchMode("dispatch"));
+
+switchMode("driver"); // default režim
+
+
+/* -------------------------------------------------------------
+   DÁTA PRE VODIČA (Driver Mode)
+   ------------------------------------------------------------- */
+
+const driver = {
+  totalRides: 0,
+  totalStars: 0,
+  ratingHistory: [],
+  commissionHistory: [],
+  tierHistory: [],
+  activityHistory: [],
+  shortAssigned: 0,
+  shortAccepted: 0,
+  longAssigned: 0,
+  longAccepted: 0,
+  shortHistory: [],
+  longHistory: [],
+  onlineHours: 0,
+  onlineHistory: [],
+  shiftsPlanned: 0,
+  shiftsCompleted: 0,
+  shiftsHistory: [],
+  complaints: 0,
+  complaintsHistory: [],
+  lastComplaint: null
+};
+
+
+/* -------------------------------------------------------------
+   DÁTA PRE DISPEČING (flotila)
+   ------------------------------------------------------------- */
+
+let fleet = [
+  {
+    id: 1,
+    name: "Ján Goral",
+    rating: 4.72,
+    tier: "A",
+    commission: 0.10,
+    online: true,
+    rides: 18,
+    complaints: 0,
+    activity: 18,
+    ratingHistory: [4.5, 4.6, 4.7, 4.72],
+    complaintsHistory: [0, 0, 0, 0],
+    activityHistory: [12, 14, 16, 18]
+  },
+  {
+    id: 2,
+    name: "Mária Tatry",
+    rating: 4.90,
+    tier: "A",
+    commission: 0.10,
+    online: true,
+    rides: 10,
+    complaints: 0,
+    activity: 12,
+    ratingHistory: [4.8, 4.85, 4.9, 4.9],
+    complaintsHistory: [0, 0, 0, 0],
+    activityHistory: [8, 10, 11, 12]
+  },
+  {
+    id: 3,
+    name: "Peter Dolina",
+    rating: 4.14,
+    tier: "C",
+    commission: 0.15,
+    online: false,
+    rides: 7,
+    complaints: 2,
+    activity: 6,
+    ratingHistory: [4.5, 4.3, 4.2, 4.14],
+    complaintsHistory: [0, 1, 2, 2],
+    activityHistory: [4, 5, 6, 6]
+  }
+];
+
+
+/* -------------------------------------------------------------
+   VÝPOČTY PRE DRIVER MODE
+   ------------------------------------------------------------- */
+
+function computeBaseRating() {
+  if (driver.totalRides === 0) return 0;
+  return driver.totalStars / driver.totalRides;
+}
+
+function computeBonuses() {
+  let bonus = 0;
+
+  const shortRate = driver.shortAssigned > 0
+    ? driver.shortAccepted / driver.shortAssigned
+    : 1;
+
+  if (shortRate > 0.8) bonus += 0.05;
+  if (shortRate < 0.5) bonus -= 0.05;
+
+  const longRate = driver.longAssigned > 0
+    ? driver.longAccepted / driver.longAssigned
+    : 1;
+
+  if (longRate > 0.7) bonus += 0.03;
+  if (longRate < 0.4) bonus -= 0.05;
+
+  const shiftRate = driver.shiftsPlanned > 0
+    ? driver.shiftsCompleted / driver.shiftsPlanned
+    : 1;
+
+  if (shiftRate === 1) bonus += 0.05;
+  if (shiftRate < 0.8) bonus -= 0.1;
+
+  if (driver.complaints === 0) bonus += 0.05;
+  if (driver.complaints === 1) bonus -= 0.1;
+  if (driver.complaints === 2) bonus -= 0.3;
+  if (driver.complaints >= 3) bonus -= 0.5;
+
+  return bonus;
+}
+
+function computeFinalRating() {
+  const base = computeBaseRating();
+  const bonus = computeBonuses();
+  return Math.max(0, Math.min(5, base + bonus));
+}
+
+function computeTier(rating) {
+  if (rating < 4.0) return "BLOCK";
+  if (rating < 4.3) return "C";
+  if (rating < 4.8) return "B";
+  return "A";
+}
+
+function computeCommission(tier) {
+  if (tier === "A") return 0.10;
+  if (tier === "B") return 0.12;
+  if (tier === "C") return 0.15;
+  return null;
+}
+
+
+/* -------------------------------------------------------------
+   SPARKLINE GRAFY
+   ------------------------------------------------------------- */
+
+function drawSparkline(canvasId, data, color = "#ffb300") {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = canvas.offsetWidth;
+  const h = canvas.height = canvas.offsetHeight;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (data.length < 2) return;
+
+  const max = Math.max(...data);
+  const min = Math.min(...data);
+
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = color === "#00eaff"
+    ? "rgba(0,234,255,0.45)"
+    : "rgba(255,179,0,0.45)";
+
+  data.forEach((v, i) => {
+    const x = (i / (data.length - 1)) * w;
+    const y = h - ((v - min) / (max - min)) * h;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+
+  ctx.stroke();
+}
+
+
+/* -------------------------------------------------------------
+   DRIVER MODE – UPDATE UI
+   ------------------------------------------------------------- */
+
+function updateDriverUI() {
+  const rating = computeFinalRating();
+  const tier = computeTier(rating);
+  const commission = computeCommission(tier);
+
+  document.getElementById("drvRating").textContent = rating.toFixed(2) + " ★";
+  document.getElementById("drvRatingSub").textContent =
+    `Na základe ${driver.totalRides} jázd`;
+
+  document.getElementById("drvTier").textContent =
+    tier === "BLOCK" ? "Blokácia" : tier;
+
+  document.getElementById("drvTierSub").textContent =
+    tier === "BLOCK" ? "Vyžaduje preverenie" : "Aktívny vodič";
+
+  document.getElementById("drvCommission").textContent =
+    commission === null ? "—" : Math.round(commission * 100) + " %";
+
+  document.getElementById("drvCommissionSub").textContent =
+    tier === "BLOCK" ? "Bez provízie" : "Podľa úrovne " + tier;
+
+  document.getElementById("drvActivity").textContent =
+    driver.onlineHours + " h";
+
+  document.getElementById("drvShortAccepted").textContent = driver.shortAccepted;
+  document.getElementById("drvShortAssigned").textContent = driver.shortAssigned;
+  document.getElementById("drvLongAccepted").textContent = driver.longAccepted;
+  document.getElementById("drvLongAssigned").textContent = driver.longAssigned;
+
+  document.getElementById("drvOnlineHours").textContent =
+    driver.onlineHours + " h";
+
+  document.getElementById("drvShiftsCompleted").textContent =
+    driver.shiftsCompleted;
+
+  document.getElementById("drvShiftsPlanned").textContent =
+    driver.shiftsPlanned;
+
+  document.getElementById("drvComplaints").textContent = driver.complaints;
+  document.getElementById("drvLastComplaint").textContent =
+    driver.lastComplaint || "—";
+
+  drawSparkline("sparkDrvRating", driver.ratingHistory);
+  drawSparkline("sparkDrvCommission", driver.commissionHistory);
+  drawSparkline("sparkDrvTier", driver.tierHistory);
+  drawSparkline("sparkDrvActivity", driver.activityHistory);
+  drawSparkline("sparkDrvShort", driver.shortHistory);
+  drawSparkline("sparkDrvLong", driver.longHistory);
+  drawSparkline("sparkDrvOnline", driver.onlineHistory);
+  drawSparkline("sparkDrvShifts", driver.shiftsHistory);
+  drawSparkline("sparkDrvComplaints", driver.complaintsHistory);
+}
+
+
+/* -------------------------------------------------------------
+   DRIVER MODE – LOG
+   ------------------------------------------------------------- */
+
+function addDriverLog(msg, type = "info") {
+  const log = document.getElementById("drvLog");
+  const div = document.createElement("div");
+  div.className = "log-item";
+
+  const time = new Date().toLocaleTimeString("sk-SK", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+
+  div.innerHTML = `
+    <div class="log-time">${time}</div>
+    <div class="log-msg">${msg}
+      ${type === "good" ? "<span class='tag-good'>+</span>" : ""}
+      ${type === "bad" ? "<span class='tag-bad'>–</span>" : ""}
+    </div>
+  `;
+
+  log.prepend(div);
+}
+
+
+/* -------------------------------------------------------------
+   DRIVER MODE – SIMULÁTOR JÁZD
+   ------------------------------------------------------------- */
+
+let drvSelectedStars = 0;
+
+document.querySelectorAll("#drvSimStars .star-btn").forEach(star => {
+  star.addEventListener("click", () => {
+    drvSelectedStars = Number(star.dataset.value);
+    document.querySelectorAll("#drvSimStars .star-btn").forEach(s =>
+      s.classList.toggle("selected", Number(s.dataset.value) <= drvSelectedStars)
+    );
+  });
+});
+
+function saveSimulatedRide() {
+  if (drvSelectedStars === 0) {
+    alert("Vyber počet hviezd.");
+    return;
+  }
+
+  const type = document.getElementById("drvSimRideType").value;
+  const safety = document.getElementById("drvSimSafety").value;
+
+  driver.totalRides++;
+  driver.totalStars += drvSelectedStars;
+
+  if (type === "short") {
+    driver.shortAssigned++;
+    driver.shortAccepted++;
+    driver.shortHistory.push(driver.shortAccepted);
+  } else {
+    driver.longAssigned++;
+    driver.longAccepted++;
+    driver.longHistory.push(driver.longAccepted);
+  }
+
+  if (safety === "warn") {
+    driver.complaints++;
+    driver.lastComplaint = "Pred chvíľou";
+    driver.complaintsHistory.push(driver.complaints);
+  }
+
+  const rating = computeFinalRating();
+  const tier = computeTier(rating);
+  const commission = computeCommission(tier);
+
+  driver.ratingHistory.push(rating);
+  driver.commissionHistory.push(commission);
+  driver.tierHistory.push(tier);
+
+  addDriverLog(
+    `Jazda: ${drvSelectedStars}★, typ: ${type}, bezpečnosť: ${safety}`,
+    drvSelectedStars >= 4 ? "good" : "bad"
+  );
+
+  updateDriverUI();
+}
+
+document.getElementById("drvSimSave").addEventListener("click", saveSimulatedRide);
+
+document.getElementById("drvSimRandom").addEventListener("click", () => {
+  drvSelectedStars = Math.random() < 0.7 ? 5 : Math.random() < 0.5 ? 4 : 3;
+  document.querySelectorAll("#drvSimStars .star-btn").forEach(s =>
+    s.classList.toggle("selected", Number(s.dataset.value) <= drvSelectedStars)
+  );
+
+  const type = Math.random() < 0.5 ? "short" : "long";
+  document.getElementById("drvSimRideType").value = type;
+
+  const safety = Math.random() < 0.9 ? "ok" : "warn";
+  document.getElementById("drvSimSafety").value = safety;
+
+  saveSimulatedRide();
+});
+
+
+/* -------------------------------------------------------------
+   DISPATCH MODE – UPDATE FLOTILY
+   ------------------------------------------------------------- */
+
+function updateDispatchUI() {
+  const avgRating =
+    fleet.reduce((a, b) => a + b.rating, 0) / fleet.length;
+
+  const activeDrivers =
+    fleet.filter(d => d.online).length;
+
+  const ridesToday =
+    fleet.reduce((a, b) => a + b.rides, 0);
+
+  const complaints =
+    fleet.reduce((a, b) => a + b.complaints, 0);
+
+  document.getElementById("dspAvgRating").textContent =
+    avgRating.toFixed(2) + " ★";
+
+  document.getElementById("dspActiveDrivers").textContent =
+    activeDrivers;
+
+  document.getElementById("dspRidesToday").textContent =
+    ridesToday;
+
+  document.getElementById("dspComplaints").textContent =
+    complaints;
+
+  drawSparkline("sparkDspAvgRating", fleet.map(f => f.rating), "#00eaff");
+  drawSparkline("sparkDspActiveDrivers", [activeDrivers], "#00eaff");
+  drawSparkline("sparkDspRidesToday", [ridesToday], "#00eaff");
+  drawSparkline("sparkDspComplaints", [complaints], "#00eaff");
+
+  updateDriverTable();
+}
+
+
+/* -------------------------------------------------------------
+   DISPATCH MODE – TABUĽKA VODIČOV
+   ------------------------------------------------------------- */
+
+function updateDriverTable() {
+  const tbody = document.getElementById("dspDriverRows");
+  tbody.innerHTML = "";
+
+  fleet.forEach(driver => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td style="padding:10px;">${driver.name}</td>
+      <td style="padding:10px;">${driver.rating.toFixed(2)} ★</td>
+      <td style="padding:10px;">${driver.tier}</td>
+      <td style="padding:10px;">${Math.round(driver.commission * 100)} %</td>
+      <td style="padding:10px;">
+        ${driver.online
+          ? "<span style='color:#22c55e;'>●</span>"
+          : "<span style='color:#9aa3b5;'>○</span>"}
+      </td>
+      <td style="padding:10px;">${driver.rides}</td>
+      <td style="padding:10px;">
+        ${driver.complaints > 0
+          ? "<span style='color:#ef4444;'>!</span>"
+          : ""}
+      </td>
+      <td style="padding:10px;">
+        <button class="btn btn-secondary" onclick="openDriverModal(${driver.id})">
+          Detail
+        </button>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+
+/* -------------------------------------------------------------
+   DISPATCH MODE – MODAL DETAIL VODIČA
+   ------------------------------------------------------------- */
+
+const modal = document.getElementById("dspDriverModal");
+const modalClose = document.getElementById("dspModalClose");
+
+modalClose.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+function openDriverModal(id) {
+  const d = fleet.find(x => x.id === id);
+
+  document.getElementById("dspModalName").textContent = d.name;
+  document.getElementById("dspModalRating").textContent =
+    d.rating.toFixed(2) + " ★";
+  document.getElementById("dspModalTier").textContent = d.tier;
+  document.getElementById("dspModalCommission").textContent =
+    Math.round(d.commission * 100) + " %";
+  document.getElementById("dspModalComplaints").textContent =
+    d.complaints;
+  document.getElementById("dspModalActivity").textContent =
+    d.activity + " h";
+
+  drawSparkline("sparkDspModalRating", d.ratingHistory, "#00eaff");
+  drawSparkline("sparkDspModalComplaints", d.complaintsHistory, "#00eaff");
+  drawSparkline("sparkDspModalActivity", d.activityHistory, "#00eaff");
+
+  modal.style.display = "flex";
+}
+
+
+/* -------------------------------------------------------------
+   INIT
+   ------------------------------------------------------------- */
+
+updateDriverUI();
+updateDispatchUI();
+
+</script>
+
+</body>
+</html>
+    <!-- JavaScript engine bude v časti 4/4 -->
